@@ -36,15 +36,35 @@ export function makeBoard(rows, cols) {
  * @returns `[]` if `size` is 0 or negative
  */
 export function makeTriangle(size) {
-  // TODO
+  if (typeof size !== "number") return null;
+  if (size <= 0) return [];
+
+  const triangle = [];
+  for (let i = 1; i <= size; i++) {
+    const row = [];
+    for (let j = 1; j <= i; j++) {
+      row.push("-");
+    }
+    triangle.push(row);
+  }
+  return triangle;
 }
 
 /**
  * @param {string[]} words
  * @param {string} letter - a single character
  * @returns {number}  the number of times `letter` appears in all the words
- * @returns `0` if `letter is not a string
+ * @returns `0` if `letter` is not a string
  */
+
 export function countLetter(words, letter) {
-  // TODO
+  if (typeof letter !== "string") return 0;
+
+  let count = 0;
+  for (let i = 0; i < words.length; i++) {
+    for (let j = 0; j < words[i].length; j++) {
+      if (words[i][j] === letter) count++;
+    }
+  }
+  return count;
 }
